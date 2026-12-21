@@ -11,6 +11,8 @@
   "license": "CC-BY-NC-SA-4.0",
   "type": "module",
   "scripts": {
+    "build": "node scripts/build-site.ts",
+    "preview": "vp preview --outDir _build/html",
     "preprocess:site": "node scripts/preprocess.ts site",
     "preprocess:release": "node scripts/preprocess.ts release",
     "format": "vp fmt .",
@@ -22,6 +24,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.0.0",
+    "mystmd": "1.15.0",
     "typescript": "6.0.3",
     "vite": "catalog:",
     "vite-plus": "catalog:"
