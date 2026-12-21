@@ -173,3 +173,7 @@ cython_debug/
 # Custom
 output/
 _build/
+
+# Node.js tooling
+node_modules/
+coverage/

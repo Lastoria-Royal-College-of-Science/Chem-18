@@ -1,0 +1,31 @@
+{
+  "name": "chem-18",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Introductory Data Science for Modern Chemists",
+  "keywords": [
+    "chemistry",
+    "data-science",
+    "jupyter-notebook"
+  ],
+  "license": "CC-BY-NC-SA-4.0",
+  "type": "module",
+  "scripts": {
+    "format": "vp fmt .",
+    "format:check": "vp fmt . --check",
+    "lint": "vp lint .",
+    "check": "tsc",
+    "test": "vp test run",
+    "test:watch": "vp test --watch"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "typescript": "6.0.3",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "packageManager": "pnpm@12.30.1"
+}

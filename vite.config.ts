@@ -1,0 +1,35 @@
+import { defineConfig } from "vite-plus";
+
+const ignorePatterns = [
+  "Lesson */**",
+  "L10n/**",
+  "**/*.ipynb",
+  ".venv/**",
+  "_build/**",
+  "coverage/**",
+];
+
+export default defineConfig({
+  fmt: {
+    printWidth: 80,
+    endOfLine: "lf",
+    sortPackageJson: false,
+    ignorePatterns: [
+      ...ignorePatterns,
+      "*.md",
+      "myst.yml",
+      "pyproject.toml",
+      ".github/workflows/**",
+      "pnpm-lock.yaml",
+    ],
+  },
+  lint: {
+    plugins: ["eslint", "typescript", "unicorn", "oxc", "vitest"],
+    categories: { correctness: "error" },
+    env: { node: true },
+    ignorePatterns,
+  },
+  test: {
+    include: ["tests/**/*.test.ts"],
+  },
+});
