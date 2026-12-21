@@ -20,7 +20,8 @@
     "lint": "vp lint .",
     "check": "tsc",
     "test": "vp test run",
-    "test:watch": "vp test --watch"
+    "test:watch": "vp test --watch",
+    "test:course": "uv run --locked python -m unittest discover -s tests -p test_courses.py"
   },
   "devDependencies": {
     "@types/node": "^26.0.0",

@@ -32,6 +32,14 @@ This repository contains many **Jupyter Notebooks**. To keep the diffs clean and
   jupyter nbconvert --clear-output --inplace notebooks/01-intro.ipynb
   ```
 
+### Testing course changes
+
+Run `pnpm run test` for fast checks of notebook metadata, cell IDs, saved outputs, and publication rules.
+
+For trusted course sources, run `pnpm run test:course` with uv installed. This executes code in a fresh kernel per notebook using temporary copies under `_build/`. The copies protect course files from normal lesson exports, but do not sandbox Python code.
+
+When adding an intentional exception, register its notebook path, cell ID, and expected exception type in [`tests/test_courses.py`](tests/test_courses.py). The test fails if the example disappears, succeeds, or raises a different exception.
+
 ---
 
 ## Code of Conduct
