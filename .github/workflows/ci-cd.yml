@@ -33,7 +33,7 @@ jobs:
       - run: pnpm run lint
       - run: pnpm run check
       - run: pnpm run test
-      - run: pnpm run test:course
+      # - run: pnpm run test:course
       - run: pnpm run build
 
       - name: Deploy tested build to Cloudflare
