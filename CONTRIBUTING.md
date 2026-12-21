@@ -40,6 +40,12 @@ For trusted course sources, run `pnpm run test:course` with uv installed. This e
 
 When adding an intentional exception, register its notebook path, cell ID, and expected exception type in [`tests/test_courses.py`](tests/test_courses.py). The test fails if the example disappears, succeeds, or raises a different exception.
 
+### Checking the website
+
+Run `pnpm run build` and then `pnpm run preview` to check the published lesson layout, equations, and links. Rebuild after editing a notebook.
+
+For deployment changes, run `pnpm run deploy --dry-run` after building to validate `_build/html/` locally without publishing.
+
 ---
 
 ## Code of Conduct

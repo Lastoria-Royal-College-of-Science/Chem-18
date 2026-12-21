@@ -177,3 +177,4 @@ _build/
 # Node.js tooling
 node_modules/
 coverage/
+.cloudflare/
