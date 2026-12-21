@@ -1,0 +1,18 @@
+[project]
+name = "chem-18"
+version = "0.1.0"
+description = "Introductory Data Science for Modern Chemists"
+requires-python = ">=3.12"
+dependencies = [
+    "ipywidgets>=8.1.9,<9",
+    "jupyterlab>=4.7.0,<5",
+    "matplotlib>=3.11.2,<4",
+    "numpy>=2.5.5,<3",
+    "scikit-learn>=1.10.0,<2",
+    "scipy>=1.18.1,<2",
+    "seaborn>=0.13.2,<0.14",
+    "sympy>=1.14.0,<2",
+]
+
+[tool.uv]
+package = false
