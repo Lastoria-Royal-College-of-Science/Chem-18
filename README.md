@@ -1,36 +1,31 @@
-# Chem 18: Introductory Data Science for Modern Chemists
+# Chem 18
 
-Learn to analyze experimental data with Python in a series of self-paced Jupyter notebooks. The lessons cover NumPy, visualization, fitting models to measurements, and symbolic mathematics.
+Learn to analyze experimental data with Python in a series of self-paced Jupyter notebooks. Start with reaction kinetics, then explore visualization, model fitting, and symbolic mathematics.
 
 ## Take the course
 
-1. Download the **Chem 18** ZIP attached to the [latest release](https://github.com/Lastoria-Royal-College-of-Science/Chem-18/releases/latest) and extract it. Choose the course ZIP instead of GitHub’s source archive so you get the blank exercises.
-2. Follow the [setup instructions](course/Setup%20Instruction.md) or run the following command in the extracted folder with [uv](https://docs.astral.sh/uv/) installed.
-3. Open `Lesson 0/Introduction.ipynb` in JupyterLab.
+1. Download the **Chem 18** ZIP under **Assets** in the [latest release](https://github.com/Lastoria-Royal-College-of-Science/Chem-18/releases/latest) and extract it. This ZIP has blank exercises. GitHub’s source archives include worked examples.
+2. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.14.x. Open a terminal in the extracted folder containing `pyproject.toml` and `uv.lock`.
+3. Start JupyterLab with the command below, then open `Lesson 0/Introduction.ipynb`.
 
 ```sh
 uv run jupyter lab
 ```
 
-The first run sets up the course environment automatically. Use the same command to start JupyterLab next time.
+The first run sets up the course environment automatically. Use the same command next time. The [setup guide](course/Setup%20Instruction.md) walks you through your first plot. See the [course introduction](course/README.md) for study tips.
 
-Read the [course introduction](course/README.md) for study tips and the lesson list in Chinese.
+中文课程请参阅[安装教程](course/L10n/Chinese/安装教程.md)和[中文课程目录](course/L10n/Chinese/)。在解压后的课程包根目录运行上面的命令，然后打开 `L10n/Chinese/第0课/简介.ipynb`。
 
-中文课程请参阅[安装教程](course/L10n/Chinese/安装教程.md)和[中文课程目录](course/L10n/Chinese/)。
+## Local development
 
-## Work on the repository
-
-The [course sources](course/) include worked examples and unfinished lessons. Run `uv sync` at the repository root and select the resulting `.venv` as your notebook kernel. To run JupyterLab with the lessons as its starting directory, use `uv run jupyter lab course`.
-
-The [MyST website](site/) uses Node.js 26 or later and the pnpm version pinned in [`package.json`](package.json). Run these commands at the repository root to preview it locally.
+The [course sources](course/) include solutions and lessons in progress. The [website](site/) builds from generated copies of the notebooks. To work on the repository, install the [development tools](CONTRIBUTING.md#development-setup) and run these commands from the repository root.
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm run build
-pnpm run preview
+pnpm run setup
+pnpm run lab
 ```
 
-Edit notebooks in [`course/`](course/). The [preprocessor](scripts/preprocess.ts) generates website copies in `site/content/` and prepares separate exercise notebooks for releases. See the [contributing guide](CONTRIBUTING.md) for tests and submission guidelines.
+To preview the website, run `pnpm run build` and then `pnpm run preview`. See [Contributing](CONTRIBUTING.md) for translation guidance, notebook cleanup, and tests.
 
 ## License
 
