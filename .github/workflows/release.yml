@@ -7,41 +7,42 @@ on:
     tags:
       - '*'
 
+permissions:
+  contents: read
+
 jobs:
-  clear-code-cells:
-    name: Clear code cells
+  prepare:
+    name: Prepare course materials
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@v7
         with:
-          python-version: '3.x'
-          cache: 'pip'
-      - name: Install dependencies
+          persist-credentials: false
+      - uses: pnpm/setup@v3
+        with:
+          runtime: node@lts
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.14.0"
+
+      - name: Prepare release directory
+        id: prepare
         run: |
-          pip install -r requirements.txt
-          pip install -r requirements-dev.txt
-      - name: Clear code cells
-        run: python .github/clear_code_cells.py
-        env:
-          DRY_RUN: false
-      - name: Remove unfinished lessons
-        run: python .github/remove_unfinished_lessons.py
-        env:
-          DRY_RUN: false
+          output=$(pnpm --silent run preprocess:release)
+          cp README.md "Setup Instruction.md" LICENSE pyproject.toml uv.lock .python-version "$output/"
+          uv export --locked --no-dev --no-emit-project --no-header > "$output/requirements.txt"
+          echo "path=$output" >> "$GITHUB_OUTPUT"
+
       - uses: actions/upload-artifact@v4
         with:
           name: Chem 18 contents ${{ github.sha }}
-          path: |
-            L10n/
-            Lesson */
-            requirements.txt
-            README.md
-            Setup Instruction.md
+          path: ${{ steps.prepare.outputs.path }}
+          include-hidden-files: true
+          if-no-files-found: error
 
   create-release:
     name: Create release
-    needs: clear-code-cells
+    needs: prepare
     runs-on: ubuntu-latest
     if: github.ref_type == 'tag'
     permissions:
@@ -50,9 +51,14 @@ jobs:
       - uses: actions/download-artifact@v5
         with:
           name: Chem 18 contents ${{ github.sha }}
-      - run: zip -r 'Chem 18 (${{ github.ref_name }}).zip' ./*
+          path: course
+      - name: Package course materials
+        working-directory: course
+        env:
+          TAG: ${{ github.ref_name }}
+        run: zip -r "../Chem 18 ($TAG).zip" .
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
-          files: |
-            Chem 18 (${{ github.ref_name }}).zip
+          files: Chem 18 (${{ github.ref_name }}).zip
+          fail_on_unmatched_files: true

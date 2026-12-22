@@ -18,7 +18,9 @@ After installing Anaconda, you can see the Anaconda Navigator, which is a graphi
 
 <img src="Lesson 0/assets/anaconda_navigator.png" alt="Anaconda Navigator" width="50%" style="display=block; margin:auto"/>
 
-If you want to use a Python environment other than Anaconda, you may need to install JupyterLab and other dependencies manually. Fortunately, we have provided a minimal dependency list in the `requirements.txt` file. You can install the dependencies by running the following command in the terminal.
+If you use uv, run `uv sync --locked --no-dev` and then `uv run --locked --no-dev jupyter lab` from the root of the extracted course package or repository.
+
+If you use pip, open a terminal in the root of the extracted release ZIP. It includes a `requirements.txt` generated from the course lockfile. Run the following command in your Python environment.
 
 ```shell
 pip install -r requirements.txt
