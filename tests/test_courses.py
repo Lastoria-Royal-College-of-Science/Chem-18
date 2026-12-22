@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 import nbformat
+import numpy as np
 from nbclient import NotebookClient
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -112,7 +113,6 @@ class CourseTests(unittest.TestCase):
                         lesson,
                         ignore=shutil.ignore_patterns(
                             "output", ".ipynb_checkpoints", "__pycache__",
-                            "electron_affinity_modified.csv",
                         ),
                     )
                     for cell in code:
@@ -143,9 +143,12 @@ class CourseTests(unittest.TestCase):
             ]
         elif lesson in {"Lesson 4", "第4课"}:
             files = ["first_ionization_energy.pdf", "mass_spectrum.pdf"]
-            folder = "assets" if lesson == "第4课" else "output"
-            csv = directory / folder / "electron_affinity_modified.csv"
-            self.assertGreater(len(csv.read_text().splitlines()), 1)
+            expected = np.genfromtxt(
+                directory / "assets" / "electron_affinity.csv",
+                delimiter=",", skip_header=1, filling_values=0,
+            )
+            csv = directory / "output" / "electron_affinity_modified.csv"
+            np.testing.assert_array_equal(np.loadtxt(csv, delimiter=","), expected)
         else:
             return
         for filename in files:
