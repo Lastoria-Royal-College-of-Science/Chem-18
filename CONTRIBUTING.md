@@ -27,7 +27,7 @@ Run `pnpm run lab` to open JupyterLab in [`course/`](course/), or select the roo
 
 Run `pnpm run check:course` to find saved outputs and transient metadata. To clean all course notebooks in place, run `pnpm run clean:course`. Review the changes before staging.
 
-To keep outputs in your working copy while cleaning the version staged by Git, optionally run `pnpm run filter:install` once per checkout. This registers a local filter for `*.ipynb`. Git must be able to find uv. Run `pnpm run filter:uninstall` to remove it. If your filter predates the explicit `dev` group, uninstall and reinstall it to refresh the command stored in Git.
+To keep outputs in your working copy while cleaning the version staged by Git, optionally run `pnpm run filter:install` once per checkout. This registers a local filter for `*.ipynb`. Git must be able to find uv. Run `pnpm run filter:uninstall` to remove the filter. To refresh the command stored in Git, uninstall and reinstall the filter.
 
 Check the staged notebook with `git diff --cached`. Local checks read the working copy, so they can still flag outputs you kept there. Save any results you need before cleaning the files on disk.
 
