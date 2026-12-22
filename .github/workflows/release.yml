@@ -33,7 +33,7 @@ jobs:
           uv export --locked --no-dev --no-emit-project --no-header > "$output/requirements.txt"
           echo "path=$output" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: Chem 18 contents ${{ github.sha }}
           path: ${{ steps.prepare.outputs.path }}
@@ -48,7 +48,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           name: Chem 18 contents ${{ github.sha }}
           path: course
@@ -58,7 +58,7 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: zip -r "../Chem 18 ($TAG).zip" .
       - name: Create release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: Chem 18 (${{ github.ref_name }}).zip
           fail_on_unmatched_files: true
