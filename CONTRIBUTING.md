@@ -29,7 +29,7 @@ This repository contains many **Jupyter Notebooks**. To keep the diffs clean and
 - In Jupyter Notebook or JupyterLab: `Edit` -> `Clear Outputs of All Cells`
 - In the command line:
   ```shell
-  jupyter nbconvert --clear-output --inplace notebooks/01-intro.ipynb
+  uv run jupyter nbconvert --clear-output --inplace "course/Lesson 0/Introduction.ipynb"
   ```
 
 ### Testing course changes
@@ -38,13 +38,13 @@ Run `pnpm run test` for fast checks of notebook metadata, cell IDs, saved output
 
 For trusted course sources, run `pnpm run test:course` with uv installed. This executes code in a fresh kernel per notebook using temporary copies under `_build/`. The copies protect course files from normal lesson exports, but do not sandbox Python code.
 
-When adding an intentional exception, register its notebook path, cell ID, and expected exception type in [`tests/test_courses.py`](tests/test_courses.py). The test fails if the example disappears, succeeds, or raises a different exception.
+When adding an intentional exception, register its notebook path relative to [`course/`](course/), cell ID, and expected exception type in [`tests/test_courses.py`](tests/test_courses.py). The test fails if the example disappears, succeeds, or raises a different exception.
 
 ### Checking the website
 
-Run `pnpm run build` and then `pnpm run preview` to check the published lesson layout, equations, and links. Rebuild after editing a notebook. The build refreshes course copies in `_build/site/` and reuses the MyST theme and request caches.
+Run `pnpm run build` and then `pnpm run preview` to check the published lesson layout, equations, and links. Rebuild after editing a notebook. The build refreshes course copies in `site/content/` and reuses the MyST theme and request caches.
 
-For deployment changes, run `pnpm run deploy --dry-run` after building to validate `_build/site/_build/html/` locally without publishing.
+For deployment changes, run `pnpm run deploy --dry-run` after building to validate `site/_build/html/` locally without publishing.
 
 ---
 

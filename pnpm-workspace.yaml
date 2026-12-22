@@ -1,3 +1,5 @@
+packages:
+  - site
 allowBuilds:
   workerd: false
 catalog:

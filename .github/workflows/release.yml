@@ -29,7 +29,7 @@ jobs:
         id: prepare
         run: |
           output=$(pnpm --silent run preprocess:release)
-          cp README.md "Setup Instruction.md" LICENSE pyproject.toml uv.lock .python-version "$output/"
+          cp course/README.md "course/Setup Instruction.md" LICENSE pyproject.toml uv.lock .python-version "$output/"
           uv export --locked --no-dev --no-emit-project --no-header > "$output/requirements.txt"
           echo "path=$output" >> "$GITHUB_OUTPUT"
 

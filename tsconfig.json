@@ -13,5 +13,10 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["*.config.ts", "scripts/**/*.ts", "tests/**/*.ts"]
+  "include": [
+    "*.config.ts",
+    "site/*.config.ts",
+    "scripts/**/*.ts",
+    "tests/**/*.ts"
+  ]
 }

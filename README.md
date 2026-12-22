@@ -1,25 +1,36 @@
 # Chem 18: Introductory Data Science for Modern Chemists
 
-> Please read this description before taking this course o(｀ω´ )o
+Learn to analyze experimental data with Python in a series of self-paced Jupyter notebooks. The lessons cover NumPy, visualization, fitting models to measurements, and symbolic mathematics.
 
-Welcome to Chem 18: Introductory Data Science for Modern Chemists!
+## Take the course
 
-In this course, you will learn how to use modern computational tools – particularly the Python programming language – to process, analyze, and display data. As chemists, data is at the heart of your work: it supports your hypotheses, validates your findings, and helps you communicate your results effectively. Being able to process and visualize data clearly is an essential skill for the future of chemical research.
+1. Download the **Chem 18** ZIP attached to the [latest release](https://github.com/Lastoria-Royal-College-of-Science/Chem-18/releases/latest) and extract it. Choose the course ZIP instead of GitHub’s source archive so you get the blank exercises.
+2. Follow the [setup instructions](course/Setup%20Instruction.md) or run the commands below from the extracted folder with [uv](https://docs.astral.sh/uv/) installed.
+3. Open `Lesson 0/Introduction.ipynb` in JupyterLab.
 
-This course is designed as a self-paced, interactive tutorial. You will work through these Jupyter Notebooks on your own, learning by doing. Many of the concepts will feel familiar, and you'll discover that data processing is not as difficult as it may first seem. Our goal is to make the learning process efficient for both you and us, while giving you practical skills you can apply immediately in your studies and research.
+```sh
+uv sync --locked --no-dev
+uv run --locked --no-dev jupyter lab
+```
 
-Ensure you have set up your environment as described in the [setup instruction](Setup%20Instruction.md). If you still encounter any problem or want to contribute to the course, please see the [contributing guideline](CONTRIBUTING.md).
+Read the [course introduction](course/README.md) for study tips and the lesson list in Chinese.
 
-It is **HIGHLY** recommended to download the dated zip file in the [latest release](https://github.com/Lastoria-Royal-College-of-Science/Chem-18/releases/latest), but **NOT** clone the whole repo! *The source code may contain partially filled code cells, which contradicts our idea that you should type and run the code **YOURSELF**.* Typing and running the code yourself can greatly improve your comprehension of course concepts ( ´▽｀)
+中文课程请参阅[安装教程](course/L10n/Chinese/安装教程.md)和[中文课程目录](course/L10n/Chinese/)。
 
----
+## Work on the repository
 
-中文版请移步[此处](https://github.com/Lastoria-Royal-College-of-Science/Chem-18/tree/main/L10n/Chinese)～
+The [course sources](course/) include worked examples and unfinished lessons. Run `uv sync --locked` at the repository root and select the resulting `.venv` as your notebook kernel. To run JupyterLab with the lessons as its starting directory, use `uv run --locked jupyter lab course`.
 
-目前汉化正缺人手，如果大家有愿意帮忙的可以来发邮件联系两位老师，之后可以以 Pull Request 的形式上传社区版的汉化哦～已汉化的内容如下：
-- [第0课：简介](L10n/Chinese/第0课)
-- [第1课：Python编程基础](L10n/Chinese/第1课)
-- [第2课：NumPy入门](L10n/Chinese/第2课)
-- [第3课：数据可视化](L10n/Chinese/第3课)
+The [MyST website](site/) uses Node.js 26 or later and the pnpm version pinned in [`package.json`](package.json). Run these commands at the repository root to preview it locally.
 
-关于如何对本项目做出贡献，可以移步[贡献指南](CONTRIBUTING.md)，我们会不断更新有关贡献的细则，所以大家也要多多关注喵( ´▽｀)
+```sh
+pnpm install --frozen-lockfile
+pnpm run build
+pnpm run preview
+```
+
+Edit notebooks in [`course/`](course/). The [preprocessor](scripts/preprocess.ts) generates website copies in `site/content/` and prepares separate exercise notebooks for releases. See the [contributing guide](CONTRIBUTING.md) for tests and submission guidelines.
+
+## License
+
+[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](LICENSE)

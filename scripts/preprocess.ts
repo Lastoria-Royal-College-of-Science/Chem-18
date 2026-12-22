@@ -47,27 +47,27 @@ function isCourseDirectory(name: string) {
 }
 
 function prepareOutput(root: string, target: Target) {
-  const build = join(root, "_build");
-  mkdirSync(build, { recursive: true });
-  if (target === "release") return mkdtempSync(join(build, "release-"));
+  if (target === "release") {
+    const build = join(root, "_build");
+    mkdirSync(build, { recursive: true });
+    return mkdtempSync(join(build, "release-"));
+  }
 
-  // Refresh only staged inputs. MyST owns the nested _build and its caches.
-  const site = join(build, "site");
-  mkdirSync(site, { recursive: true });
-  for (const name of readdirSync(site)) {
-    if (isCourseDirectory(name)) rmSync(join(site, name), { recursive: true });
-  }
-  for (const file of ["myst.yml", "favicon.ico", "logo.svg"]) {
-    copyFileSync(join(root, file), join(site, file));
-  }
-  return site;
+  // Only content is generated here. MyST owns site/_build and its caches.
+  const content = join(root, "site", "content");
+  rmSync(content, { recursive: true, force: true });
+  mkdirSync(content, { recursive: true });
+  return content;
 }
 
 export function preprocess(root: string, target: Target, dryRun = false) {
+  const course = join(root, "course");
   const output = dryRun ? undefined : prepareOutput(root, target);
 
   function visit(relative: string) {
-    const entries = readdirSync(join(root, relative), { withFileTypes: true });
+    const entries = readdirSync(join(course, relative), {
+      withFileTypes: true,
+    });
     if (
       target === "release" &&
       entries.some((e) => e.name.endsWith(".unfinished"))
@@ -90,7 +90,7 @@ export function preprocess(root: string, target: Target, dryRun = false) {
           visit(file);
         }
       } else if (entry.isFile()) {
-        const source = join(root, file);
+        const source = join(course, file);
         if (isLesson && entry.name.endsWith(".ipynb")) {
           const data = preprocessNotebook(source, target);
           if (output) writeFileSync(join(output, file), data);
@@ -102,7 +102,7 @@ export function preprocess(root: string, target: Target, dryRun = false) {
     }
   }
 
-  for (const entry of readdirSync(root, { withFileTypes: true })) {
+  for (const entry of readdirSync(course, { withFileTypes: true })) {
     if (entry.isDirectory() && isCourseDirectory(entry.name)) {
       visit(entry.name);
     }

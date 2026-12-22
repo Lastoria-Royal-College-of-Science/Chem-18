@@ -200,12 +200,6 @@ importers:
       '@types/node':
         specifier: ^26.0.0
         version: 26.6.12
-      cf:
-        specifier: 1.2.0
-        version: 1.2.0(@types/node@26.6.12)
-      mystmd:
-        specifier: 1.15.0
-        version: 1.15.0
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -215,6 +209,15 @@ importers:
       vite-plus:
         specifier: 'catalog:'
         version: 1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(typescript@6.0.3)
+
+  site:
+    devDependencies:
+      cf:
+        specifier: 1.2.0
+        version: 1.2.0(@types/node@26.6.12)
+      mystmd:
+        specifier: 1.15.0
+        version: 1.15.0
 
 packages:
 

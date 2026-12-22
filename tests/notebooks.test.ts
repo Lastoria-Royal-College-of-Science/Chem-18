@@ -1,8 +1,9 @@
 import { globSync, readFileSync } from "node:fs";
-import { basename, dirname } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { expect, test } from "vite-plus/test";
 
 const notebooks = globSync(["Lesson */*.ipynb", "L10n/*/*/*.ipynb"], {
+  cwd: "course",
   exclude: ["**/.ipynb_checkpoints/**"],
 });
 
@@ -12,7 +13,7 @@ test("both original and translated lessons are included", () => {
 });
 
 test.each(notebooks)("%s is a clean Python 3 course source", (path) => {
-  const notebook = JSON.parse(readFileSync(path, "utf8"));
+  const notebook = JSON.parse(readFileSync(join("course", path), "utf8"));
   expect(notebook.nbformat).toBe(4);
   expect(notebook.nbformat_minor).toBeGreaterThanOrEqual(5);
   expect(notebook.metadata.kernelspec).toMatchObject({

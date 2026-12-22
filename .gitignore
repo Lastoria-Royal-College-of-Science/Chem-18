@@ -149,9 +149,6 @@ venv.bak/
 # Rope project settings
 .ropeproject
 
-# mkdocs documentation
-/site
-
 # mypy
 .mypy_cache/
 .dmypy.json
@@ -170,7 +167,8 @@ cython_debug/
 .idea/
 .vscode/
 
-# Custom
+# Course and website output
+/site/content/
 output/
 _build/
 

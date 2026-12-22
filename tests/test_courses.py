@@ -10,6 +10,7 @@ import numpy as np
 from nbclient import NotebookClient
 
 ROOT = Path(__file__).resolve().parents[1]
+COURSE = ROOT / "course"
 
 # The English and Chinese examples share IDs but have different cell positions.
 ERROR_LESSONS = {
@@ -85,14 +86,14 @@ class ExceptionPolicyTests(unittest.TestCase):
 
 class CourseTests(unittest.TestCase):
     def test_notebooks(self):
-        paths = sorted([*ROOT.glob("Lesson */*.ipynb"), *ROOT.glob("L10n/*/*/*.ipynb")])
-        names = {p.relative_to(ROOT).as_posix() for p in paths}
+        paths = sorted([*COURSE.glob("Lesson */*.ipynb"), *COURSE.glob("L10n/*/*/*.ipynb")])
+        names = {p.relative_to(COURSE).as_posix() for p in paths}
         self.assertEqual(ERROR_LESSONS - names, set())
         build = ROOT / "_build"
         build.mkdir(exist_ok=True)
         executed = total = 0
         for path in paths:
-            name = path.relative_to(ROOT).as_posix()
+            name = path.relative_to(COURSE).as_posix()
             with self.subTest(notebook=name):
                 notebook = nbformat.read(path, as_version=nbformat.NO_CONVERT)
                 nbformat.validate(notebook)

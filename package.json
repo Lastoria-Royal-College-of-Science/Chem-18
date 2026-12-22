@@ -11,9 +11,9 @@
   "license": "CC-BY-NC-SA-4.0",
   "type": "module",
   "scripts": {
-    "build": "pnpm run preprocess:site && cd _build/site && myst clean --site --yes && myst build --html",
-    "preview": "vp preview --outDir _build/site/_build/html",
-    "deploy": "cf deploy ./_build/site/_build/html",
+    "build": "pnpm run preprocess:site && pnpm --filter @chem-18/site run build",
+    "preview": "pnpm --filter @chem-18/site run preview",
+    "deploy": "pnpm --filter @chem-18/site run deploy",
     "preprocess:site": "node scripts/preprocess.ts site",
     "preprocess:release": "node scripts/preprocess.ts release",
     "format": "vp fmt .",
@@ -26,8 +26,6 @@
   },
   "devDependencies": {
     "@types/node": "^26.0.0",
-    "cf": "1.2.0",
-    "mystmd": "1.15.0",
     "typescript": "6.0.3",
     "vite": "catalog:",
     "vite-plus": "catalog:"

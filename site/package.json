@@ -1,0 +1,15 @@
+{
+  "name": "@chem-18/site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "myst clean --site --yes && myst build --html",
+    "preview": "vp preview --outDir _build/html",
+    "deploy": "cf deploy ./_build/html"
+  },
+  "devDependencies": {
+    "cf": "1.2.0",
+    "mystmd": "1.15.0"
+  }
+}
