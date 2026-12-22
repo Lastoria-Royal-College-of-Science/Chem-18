@@ -4,6 +4,7 @@ import {
   mkdtempSync,
   readFileSync,
   readdirSync,
+  rmSync,
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
@@ -41,12 +42,29 @@ function preprocessNotebook(path: string, target: Target): string {
   return JSON.stringify(notebook, null, 1) + "\n";
 }
 
-// Stage only course inputs. Packaging and MyST configuration belong to the
-// callers, and each run starts in a fresh directory to avoid stale lessons.
-export function preprocess(root: string, target: Target, dryRun = false) {
+function isCourseDirectory(name: string) {
+  return name.startsWith("Lesson ") || name === "L10n";
+}
+
+function prepareOutput(root: string, target: Target) {
   const build = join(root, "_build");
-  if (!dryRun) mkdirSync(build, { recursive: true });
-  const output = dryRun ? undefined : mkdtempSync(join(build, target + "-"));
+  mkdirSync(build, { recursive: true });
+  if (target === "release") return mkdtempSync(join(build, "release-"));
+
+  // Refresh only staged inputs. MyST owns the nested _build and its caches.
+  const site = join(build, "site");
+  mkdirSync(site, { recursive: true });
+  for (const name of readdirSync(site)) {
+    if (isCourseDirectory(name)) rmSync(join(site, name), { recursive: true });
+  }
+  for (const file of ["myst.yml", "favicon.ico", "logo.svg"]) {
+    copyFileSync(join(root, file), join(site, file));
+  }
+  return site;
+}
+
+export function preprocess(root: string, target: Target, dryRun = false) {
+  const output = dryRun ? undefined : prepareOutput(root, target);
 
   function visit(relative: string) {
     const entries = readdirSync(join(root, relative), { withFileTypes: true });
@@ -85,10 +103,7 @@ export function preprocess(root: string, target: Target, dryRun = false) {
   }
 
   for (const entry of readdirSync(root, { withFileTypes: true })) {
-    if (
-      entry.isDirectory() &&
-      (entry.name.startsWith("Lesson ") || entry.name === "L10n")
-    ) {
+    if (entry.isDirectory() && isCourseDirectory(entry.name)) {
       visit(entry.name);
     }
   }

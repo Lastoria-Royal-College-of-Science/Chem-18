@@ -11,9 +11,9 @@
   "license": "CC-BY-NC-SA-4.0",
   "type": "module",
   "scripts": {
-    "build": "node scripts/build-site.ts",
-    "preview": "vp preview --outDir _build/html",
-    "deploy": "cf deploy ./_build/html",
+    "build": "pnpm run preprocess:site && cd _build/site && myst clean --site --yes && myst build --html",
+    "preview": "vp preview --outDir _build/site/_build/html",
+    "deploy": "cf deploy ./_build/site/_build/html",
     "preprocess:site": "node scripts/preprocess.ts site",
     "preprocess:release": "node scripts/preprocess.ts release",
     "format": "vp fmt .",

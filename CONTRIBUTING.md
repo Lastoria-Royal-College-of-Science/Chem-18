@@ -42,9 +42,9 @@ When adding an intentional exception, register its notebook path, cell ID, and e
 
 ### Checking the website
 
-Run `pnpm run build` and then `pnpm run preview` to check the published lesson layout, equations, and links. Rebuild after editing a notebook.
+Run `pnpm run build` and then `pnpm run preview` to check the published lesson layout, equations, and links. Rebuild after editing a notebook. The build refreshes course copies in `_build/site/` and reuses the MyST theme and request caches.
 
-For deployment changes, run `pnpm run deploy --dry-run` after building to validate `_build/html/` locally without publishing.
+For deployment changes, run `pnpm run deploy --dry-run` after building to validate `_build/site/_build/html/` locally without publishing.
 
 ---
 
