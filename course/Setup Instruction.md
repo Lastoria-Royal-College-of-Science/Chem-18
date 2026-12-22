@@ -4,35 +4,53 @@
 
 To run this notebook, you need an appropriate environment. This section provides a step-by-step guide to installing and running JupyterLab, our recommended editor.
 
-## Setting up Environments
+## Setting up the Course with uv
 
-JupyterLab is a web-based interactive development environment for code and data. In this course, we will use JupyterLab to run and interact with our Python code. JupyterLab is a part of the [Anaconda](https://www.anaconda.com/) distribution, which is a popular Python distribution that includes many commonly used scientific packages. The swiftest way to download Anaconda is following [Anaconda's official download page](https://www.anaconda.com/download/success), which skips the account registration step and provides a direct download link.
+Suppose you want to repeat the five-minute reaction in Example 1. You’ll need the concentrations we measured, of course, but you’ll also need a few tools to plot the data and fit a straight line. We’ve put the data in the course folder. Let’s get the tools ready, too!
 
-<img src="Lesson 0/assets/anaconda_download_page.png" alt="Anaconda download page" width="50%" style="display=block; margin:auto"/>
+We’ll use **JupyterLab** to open and run the notebooks in your browser. [uv](https://docs.astral.sh/uv/) will take care of Python, JupyterLab, and the other packages we’ll use. Even if you already have Python or Anaconda on your computer, you can leave it right where it is.
 
-The left button downloads Anaconda, while the right button downloads Miniconda. Anaconda is a full distribution that can take up at least 5 GB of disk space. If your computer has limited storage, consider using Miniconda instead. Miniconda is a minimal distribution that only includes Python, conda, and a few essential utilities. It requires less than 500 MB of space, but you will need to install additional packages manually as needed.
+### Install uv
 
-If you have any questions about details, check out the [official tutorial of Anaconda](https://www.anaconda.com/docs/getting-started/getting-started) for reference.
+On **Windows**, open PowerShell and run the following command.
 
-After installing Anaconda, you can see the Anaconda Navigator, which is a graphical user interface for managing your Anaconda environments. Opening the Anaconda Navigator, you can find the JupyterLab application. Click the "Launch" button to launch JupyterLab.
-
-<img src="Lesson 0/assets/anaconda_navigator.png" alt="Anaconda Navigator" width="50%" style="display=block; margin:auto"/>
-
-If you use uv, run `uv sync --locked --no-dev` and then `uv run --locked --no-dev jupyter lab` from the root of the extracted course package or repository.
-
-If you use pip, open a terminal in the root of the extracted release ZIP. It includes a `requirements.txt` generated from the course lockfile. Run the following command in your Python environment.
-
-```shell
-pip install -r requirements.txt
+```powershell
+winget install --id=astral-sh.uv -e
 ```
 
-After installing the dependencies, you can start JupyterLab by running the following command.
+On **macOS or Linux**, open Terminal and run this one instead.
 
-```shell
-jupyter lab
+```sh
+curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-It will open a browser window and show the JupyterLab interface (usually at <http://localhost:8888/lab>).
+Close the terminal, open a new one, and type `uv --version`. Got a version number? Great! You only need to install uv once. If you run into trouble, take a look at the [uv installation guide](https://docs.astral.sh/uv/getting-started/installation/).
+
+### Get the course ready
+
+Download the **Chem 18** ZIP attached to the [latest release](https://github.com/Lastoria-Royal-College-of-Science/Chem-18/releases/latest) and extract the whole thing. Look for the course ZIP under **Assets**. The “Source code” archives contain worked examples that would spoil some of the fun of doing the exercises yourself.
+
+Open a terminal in the folder that contains both `pyproject.toml` and `uv.lock`. On Windows, you can right-click an empty spot in that folder and choose **Open in Terminal**. You can also type `cd` followed by a space, drag the folder into your terminal, and press <kbd>Enter</kbd>.
+
+Whether you’re here for the first time or coming back to finish an exercise, you’ll use the same command in this folder.
+
+```sh
+uv run jupyter lab
+```
+
+The first time you run it, uv sets up a separate environment for this course in a folder called `.venv`. It installs the package versions listed in `uv.lock` and downloads Python if needed. Give it a moment to get JupyterLab ready. Next time, uv will reuse the same environment.
+
+### Open your first notebook
+
+Leave the terminal open while you work. JupyterLab should open in your browser. If it doesn’t, copy the full link starting with `http://localhost:` from the terminal into your browser.
+
+In the file browser on the left, open `Lesson 0` and double-click `Introduction.ipynb`. Find the first code cell in Example 1 (it starts with `import numpy as np`) and press <kbd>Shift</kbd> + <kbd>Enter</kbd>. Can you see the data points and a dashed line? You’ve just fitted your first set of reaction data!
+
+When you’re done, save your notebook, go back to the terminal, and press <kbd>Ctrl</kbd> + <kbd>C</kbd> to shut down JupyterLab. Confirm if prompted.
+
+If you already manage your own Python environment, the release ZIP also includes `requirements.txt`. You can use `python -m pip install -r requirements.txt` and then `jupyter lab` in that environment. If you followed the uv instructions, you can skip this step.
+
+One small detail for later on. A plotting example in Lesson 3 asks Matplotlib to use an external LaTeX installation. You can get started here without installing LaTeX.
 
 ## Using JupyterLab
 
