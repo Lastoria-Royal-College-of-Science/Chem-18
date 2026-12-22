@@ -381,6 +381,7 @@ wheels = [
 name = "chem-18"
 version = "0.1.0"
 source = { virtual = "." }
+default-groups = []
 dependencies = [
     { name = "ipywidgets" },
     { name = "jupyterlab" },

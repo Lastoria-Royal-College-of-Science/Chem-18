@@ -6,14 +6,14 @@ We welcome corrections, translations, new exercises, and improvements to the cou
 
 Run commands from the repository root. For the full toolchain, install the following tools.
 
-- [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.14.x, as required by [`pyproject.toml`](pyproject.toml). uv can download the Python version in [`.python-version`](.python-version).
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.14.0 or later, as required by [`pyproject.toml`](pyproject.toml). uv can download the Python version in [`.python-version`](.python-version).
 - [Node.js](https://nodejs.org/en/download) 26 or later and [pnpm](https://pnpm.io/installation) at the version pinned in [`package.json`](package.json).
 
 ```sh
 pnpm run setup
 ```
 
-This installs dependencies for the workspace and syncs the Python environment, including notebook tools. Both steps use the committed lockfiles. Repeat it after switching branches or pulling dependency updates.
+This installs workspace dependencies and the Python `dev` group from the committed lockfiles. Repeat it after switching branches or pulling dependency updates. For Python tools alone, run `uv sync --locked --group dev`. A plain `uv sync` restores the student environment and removes development-only tools.
 
 Run `pnpm run lab` to open JupyterLab in [`course/`](course/), or select the root `.venv` as your IDE’s notebook kernel. If you only need JupyterLab, `uv run jupyter lab course` works with uv alone.
 
@@ -27,7 +27,7 @@ Run `pnpm run lab` to open JupyterLab in [`course/`](course/), or select the roo
 
 Run `pnpm run check:course` to find saved outputs and transient metadata. To clean all course notebooks in place, run `pnpm run clean:course`. Review the changes before staging.
 
-To keep outputs in your working copy while cleaning the version staged by Git, optionally run `pnpm run filter:install` once per checkout. This registers a local filter for `*.ipynb`. Git must be able to find uv. Run `pnpm run filter:uninstall` to remove it.
+To keep outputs in your working copy while cleaning the version staged by Git, optionally run `pnpm run filter:install` once per checkout. This registers a local filter for `*.ipynb`. Git must be able to find uv. Run `pnpm run filter:uninstall` to remove it. If your filter predates the explicit `dev` group, uninstall and reinstall it to refresh the command stored in Git.
 
 Check the staged notebook with `git diff --cached`. Local checks read the working copy, so they can still flag outputs you kept there. Save any results you need before cleaning the files on disk.
 
@@ -60,7 +60,7 @@ pnpm run build
 
 ## Dependencies
 
-Manage Python dependencies with uv at the repository root. Commit [`uv.lock`](uv.lock) with changes to [`pyproject.toml`](pyproject.toml). The [release workflow](.github/workflows/release.yml) generates `requirements.txt` for pip users.
+Manage Python dependencies with uv at the repository root. Commit [`uv.lock`](uv.lock) with changes to [`pyproject.toml`](pyproject.toml). Use `uv add --dev` for contributor tools. The [release workflow](.github/workflows/release.yml) exports only course dependencies and their transitive requirements to `requirements.txt` for pip users.
 
 Keep shared tooling in [`package.json`](package.json) and website dependencies in [`site/package.json`](site/package.json). Use `pnpm --filter @chem-18/site add -D <package>` for site tools. Keep the [workspace catalog](pnpm-workspace.yaml) and [pnpm lockfile](pnpm-lock.yaml) in sync.
 

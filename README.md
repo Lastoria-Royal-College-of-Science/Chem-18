@@ -5,7 +5,7 @@ Learn to analyze experimental data with Python in a series of self-paced Jupyter
 ## Take the course
 
 1. Download the **Chem 18** ZIP under **Assets** in the [latest release](https://github.com/Lastoria-Royal-College-of-Science/Chem-18/releases/latest) and extract it. This ZIP has blank exercises. GitHub’s source archives include worked examples.
-2. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.14.x. Open a terminal in the extracted folder containing `pyproject.toml` and `uv.lock`.
+2. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.14.0 or later. Open a terminal in the extracted folder containing `pyproject.toml` and `uv.lock`.
 3. Start JupyterLab with the command below, then open `Lesson 0/Introduction.ipynb`.
 
 ```sh

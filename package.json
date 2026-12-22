@@ -11,8 +11,8 @@
   "license": "CC-BY-NC-SA-4.0",
   "type": "module",
   "scripts": {
-    "setup": "pnpm install --frozen-lockfile && uv sync --locked",
-    "lab": "uv run --locked jupyter lab course",
+    "setup": "pnpm install --frozen-lockfile && uv sync --locked --group dev",
+    "lab": "uv run --locked --group dev jupyter lab course",
     "build": "pnpm run preprocess:site && pnpm --filter @chem-18/site run build",
     "preview": "pnpm --filter @chem-18/site run preview",
     "deploy": "pnpm --filter @chem-18/site run deploy",
@@ -22,14 +22,14 @@
     "format:check": "vp fmt . --check",
     "lint": "vp lint .",
     "check": "tsc",
-    "clean:course": "uv run --locked nb-clean clean --preserve-cell-metadata-field tags course",
-    "check:course": "uv run --locked nb-clean check --preserve-cell-metadata-field tags course",
-    "filter:install": "uv run --locked nb-clean add-filter --preserve-cell-metadata-field tags && git config --local filter.nb-clean.clean \"uv run --locked nb-clean clean --preserve-cell-metadata-field tags\"",
-    "filter:uninstall": "uv run --locked nb-clean remove-filter",
+    "clean:course": "uv run --locked --group dev nb-clean clean --preserve-cell-metadata-field tags course",
+    "check:course": "uv run --locked --group dev nb-clean check --preserve-cell-metadata-field tags course",
+    "filter:install": "uv run --locked --group dev nb-clean add-filter --preserve-cell-metadata-field tags && git config --local filter.nb-clean.clean \"uv run --locked --group dev nb-clean clean --preserve-cell-metadata-field tags\"",
+    "filter:uninstall": "uv run --locked --group dev nb-clean remove-filter",
     "verify": "pnpm run format:check && pnpm run lint && pnpm run check && pnpm run check:course && pnpm run test",
     "test": "vp test run",
     "test:watch": "vp test --watch",
-    "test:course": "uv run --locked python -m unittest discover -s tests -p test_courses.py"
+    "test:course": "uv run --locked --group dev python -m unittest discover -s tests -p test_courses.py"
   },
   "devDependencies": {
     "@types/node": "^26.0.0",

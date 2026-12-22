@@ -16,7 +16,8 @@ dependencies = [
 
 [tool.uv]
 package = false
-required-version = ">=0.14.0,<0.15"
+required-version = ">=0.14.0"
+default-groups = []
 
 [dependency-groups]
 dev = [
