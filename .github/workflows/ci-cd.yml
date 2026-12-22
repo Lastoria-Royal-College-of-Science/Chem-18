@@ -32,6 +32,7 @@ jobs:
       - run: pnpm run format:check
       - run: pnpm run lint
       - run: pnpm run check
+      - run: pnpm run check:course
       - run: pnpm run test
       - name: Install LaTeX for Lesson 3
         run: |

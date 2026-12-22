@@ -25,12 +25,19 @@ This project recommends following the [Conventional Commits](https://www.convent
 
 ### Notebook-specific Rules
 
-This repository contains many **Jupyter Notebooks**. To keep the diffs clean and avoid merge conflicts, **clear all outputs** before committing:
-- In Jupyter Notebook or JupyterLab: `Edit` -> `Clear Outputs of All Cells`
-- In the command line:
-  ```shell
-  uv run jupyter nbconvert --clear-output --inplace "course/Lesson 0/Introduction.ipynb"
-  ```
+This repository contains many **Jupyter Notebooks**. Before committing, check for saved outputs and transient metadata:
+
+```sh
+pnpm run check:course
+```
+
+To clean the course notebooks, run:
+
+```sh
+pnpm run clean:course
+```
+
+Review the resulting diff before staging. Preserve cell IDs, attachments, source content, and course-specific metadata.
 
 ### Testing course changes
 
