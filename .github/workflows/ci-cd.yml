@@ -33,7 +33,12 @@ jobs:
       - run: pnpm run lint
       - run: pnpm run check
       - run: pnpm run test
-      # - run: pnpm run test:course
+      - name: Install LaTeX for Lesson 3
+        run: |
+          sudo apt-get update -qq
+          # Matplotlib requires type1cm.sty and type1ec.sty for text.usetex.
+          sudo apt-get install -y --no-install-recommends texlive-latex-extra cm-super-minimal
+      - run: pnpm run test:course
       - run: pnpm run build
 
       - name: Deploy tested build to Cloudflare
