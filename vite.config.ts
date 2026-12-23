@@ -4,7 +4,7 @@ const ignorePatterns = [
   "course/**",
   "site/content/**",
   "site/_build/**",
-  "site/.cloudflare/**",
+  ".cloudflare/**",
   "**/*.ipynb",
   ".venv/**",
   "_build/**",

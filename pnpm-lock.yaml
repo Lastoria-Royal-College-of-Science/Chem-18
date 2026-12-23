@@ -200,6 +200,9 @@ importers:
       '@types/node':
         specifier: ^26.0.0
         version: 26.6.12
+      cf:
+        specifier: 1.2.0
+        version: 1.2.0(@types/node@26.6.12)
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -212,9 +215,6 @@ importers:
 
   site:
     devDependencies:
-      cf:
-        specifier: 1.2.0
-        version: 1.2.0(@types/node@26.6.12)
       mystmd:
         specifier: 1.15.0
         version: 1.15.0
