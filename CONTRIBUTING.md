@@ -1,6 +1,8 @@
 # Contributing to Chem 18
 
-We welcome corrections, translations, new exercises, and improvements to the course tools. When [reporting a problem](https://github.com/Lastoria-Royal-College-of-Science/Chem-18/issues/new), include the lesson, language, section or cell ID, and what you expected to see. For execution errors, include the command, traceback, and whether you used a release ZIP or a checkout.
+Follow the [LRCS contribution guidelines](https://github.com/Lastoria-Royal-College-of-Science/.github/blob/main/CONTRIBUTING.md) and the course-specific instructions below for lessons, translations, exercises, and tooling.
+
+When [reporting a problem](https://github.com/Lastoria-Royal-College-of-Science/Chem-18/issues/new), include the lesson, language, and section or cell ID. For execution errors, include the command, traceback, and whether you used a release ZIP or a checkout. Remove Jupyter access tokens from logs, URLs, and screenshots before sharing them.
 
 ## Development setup
 
@@ -78,6 +80,4 @@ Keep shared tooling in [`package.json`](package.json) and website dependencies i
 
 ## Pull requests
 
-Target `main` and keep each pull request focused. Use [Conventional Commits](https://www.conventionalcommits.org/) for commit subjects. Describe what students or contributors will notice, list the checks you ran, and mention any checks you skipped. For visual changes, include a screenshot of the affected page or plot.
-
-Keep reviews constructive. [Conventional Comments](https://conventionalcomments.org/) can help distinguish questions and suggestions from required changes. Report security concerns privately to the maintainers and keep credentials and Jupyter access tokens out of issues and screenshots.
+Describe what students or course authors will notice. For visual changes, include a screenshot of the affected page or plot.
