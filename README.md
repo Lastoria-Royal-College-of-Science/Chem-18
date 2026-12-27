@@ -16,16 +16,15 @@ The first run sets up the course environment automatically. Use the same command
 
 中文课程请参阅[安装教程](course/L10n/Chinese/安装教程.md)和[中文课程目录](course/L10n/Chinese/)。在解压后的课程包根目录运行上面的命令，然后打开 `L10n/Chinese/第0课/简介.ipynb`。
 
-## Local development
+## How the course is published
 
-The [course sources](course/) include solutions and lessons in progress. The [website](site/) builds from generated copies of the notebooks. To work on the repository, install the [development tools](CONTRIBUTING.md#development-setup) and run these commands from the repository root.
+Each lesson leads from a question through an experiment to an explanation. The [source notebooks](course/) include worked solutions and lessons in progress. The [translations](course/L10n/) follow the same scientific examples and may progress at a different pace.
 
-```sh
-pnpm run setup
-pnpm run lab
-```
+The [preprocessor](scripts/preprocess.ts) produces two versions from these sources. The website presents the reading material without exercise code cells. The release ZIP leaves those cells blank for students to fill in. Both versions retain the runnable examples in Lesson 0 so students can check their installation.
 
-To preview the website, run `pnpm run build` and then `pnpm run preview`. See [Contributing](CONTRIBUTING.md) for translation guidance, notebook cleanup, and tests.
+The [website project](site/) uses MyST to build the lessons listed in the [syllabus](site/myst.yml). The [tests](tests/) exercise the source notebooks and course tooling. Website navigation, ZIP inclusion, and test coverage are independent.
+
+See [Contributing](CONTRIBUTING.md) for [lesson and translation guidelines](CONTRIBUTING.md#editing-lessons-and-translations), [checks](CONTRIBUTING.md#checks-before-submitting), and [publication](CONTRIBUTING.md#publication-and-acceptance).
 
 ## License
 

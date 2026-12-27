@@ -19,6 +19,10 @@ Run `pnpm run lab` to open JupyterLab in [`course/`](course/), or select the roo
 
 ## Editing lessons and translations
 
+Preserve the progression from question to experiment to explanation. Keep worked solutions in the source. Read the surrounding text before changing a blank cell, a repeated example, or a deliberate error. If an update changes an expected exception, investigate the cause before editing the test. Never broaden an allowance just to make a test pass.
+
+Keep each language’s conversational voice. Check scientific corrections in the counterpart lesson while respecting differences in pacing and translation progress. Students should use the same command for the first and every subsequent launch without needing development tools.
+
 - Edit the English notebooks in [`course/`](course/) and their translations in [`course/L10n/`](course/L10n/). Compare the corresponding examples, units, and exercises. Check relative paths from the translated notebook’s directory, including files under `assets/`. Write generated results to `output/`.
 - When changing the setup section of Lesson 0, update the matching [English](course/Setup%20Instruction.md) or [Chinese](course/L10n/Chinese/安装教程.md) setup guide. Check image paths from each guide’s location.
 - Preserve cell IDs, attachments, and tags. For a deliberate error example, register the notebook path relative to [`course/`](course/), cell ID, and exception type in [`tests/test_courses.py`](tests/test_courses.py). The test also fails if the example disappears or starts succeeding.
@@ -40,13 +44,21 @@ pnpm run preview
 
 Rebuild after editing a notebook. Check equations, links, and figures in the preview. The [preprocessor](scripts/preprocess.ts) replaces `site/content/` on each build. MyST keeps its caches in `site/_build/`. For deployment configuration changes, run `pnpm run deploy --dry-run` after building.
 
-The website and the exercise ZIP have different publication rules.
+Trace rendering and packaging problems to the source lesson or transformation. Fix the cause and inspect the affected output. Leave cache management to MyST.
 
-- [`site/myst.yml`](site/myst.yml) lists the website lessons. The site omits code cells from regular lessons.
-- `pnpm run preprocess:release` creates a temporary course tree under `_build/`. It keeps blank exercise cells and skips directories marked with `.unfinished`. Check this tree when changing which lessons ship.
-- Both targets keep the English and Chinese Lesson 0 notebooks intact. In other lessons the first Markdown cell warns readers who downloaded the sources. Keep that warning separate from lesson content because both targets remove it.
+## Publication and acceptance
+
+See the [course overview](README.md#how-the-course-is-published) for the two outputs. Keep the leading source-download warning in its own Markdown cell in regular lessons. Both transformations remove that cell.
+
+- **Website.** Edit [`site/myst.yml`](site/myst.yml) deliberately. Commented entries reserve syllabus positions. Preserve them and their order during cleanup and avoid regenerating the contents from the directory tree. Check navigation and rendered lessons in the preview.
+- **Exercises.** Run `pnpm run preprocess:release` and inspect the temporary tree under `_build/`. A `.unfinished` marker excludes its directory from the ZIP only. Keep navigation and regression coverage independent of that marker. Check for blank exercise cells and intact assets.
+- **Release package.** The [release workflow](.github/workflows/release.yml) prepares an artifact on pushes to `main` and on tag pushes. It adds the course README, setup guide, license, Python environment files, and pip requirements. Only tag pushes create a GitHub Release with the ZIP. For packaging changes, check the complete package in a fresh folder. Follow the student instructions in both languages and run each Lesson 0 through the first plot and to completion.
+
+The [CI workflow](.github/workflows/ci-cd.yml) tests and builds on pushes and pull requests. Only a push to `main` publishes the resulting `site/_build/html/` from the same runner. After publication, check the affected pages, links, figures, and equations on the public site.
 
 ## Checks before submitting
+
+For documentation alone, review Markdown formatting, links, and commands manually. The [formatter configuration](vite.config.ts) excludes Markdown. For lesson, tooling, or configuration changes, run the following checks and inspect the affected outputs as described above.
 
 ```sh
 pnpm run verify
@@ -56,11 +68,11 @@ pnpm run build
 
 `verify` runs formatting, lint, type checking, notebook cleanup checks, and the fast tests in order. Run `pnpm run test:watch` for feedback while editing.
 
-`test:course` executes trusted notebooks in fresh kernels using temporary copies under `_build/`. This isolates lesson exports but does not sandbox code. Lesson 3 needs a working LaTeX installation with `type1cm.sty` and `type1ec.sty`. On Ubuntu, the [CI workflow](.github/workflows/ci-cd.yml) uses `texlive-latex-extra` and `cm-super-minimal`.
+`test:course` executes trusted notebooks in fresh kernels using temporary copies under `_build/`. This isolates lesson exports but does not sandbox code. Lesson 3 needs a working LaTeX installation with `type1cm.sty` and `type1ec.sty`. On Ubuntu, CI uses `texlive-latex-extra` and `cm-super-minimal`.
 
 ## Dependencies
 
-Manage Python dependencies with uv at the repository root. Commit [`uv.lock`](uv.lock) with changes to [`pyproject.toml`](pyproject.toml). Use `uv add --dev` for contributor tools. The [release workflow](.github/workflows/release.yml) exports only course dependencies and their transitive requirements to `requirements.txt` for pip users.
+Manage Python dependencies with uv at the repository root. Commit [`uv.lock`](uv.lock) with changes to [`pyproject.toml`](pyproject.toml). Use `uv add --dev` for contributor tools. The release workflow exports only course dependencies and their transitive requirements to `requirements.txt` for pip users.
 
 Keep shared tooling in [`package.json`](package.json) and website dependencies in [`site/package.json`](site/package.json). Use `pnpm --filter @chem-18/site add -D <package>` for site tools. Keep the [workspace catalog](pnpm-workspace.yaml) and [pnpm lockfile](pnpm-lock.yaml) in sync.
 
