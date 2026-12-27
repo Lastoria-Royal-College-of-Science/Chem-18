@@ -78,6 +78,10 @@ Manage Python dependencies with uv at the repository root. Commit [`uv.lock`](uv
 
 Keep shared tooling in [`package.json`](package.json) and website dependencies in [`site/package.json`](site/package.json). Use `pnpm --filter @chem-18/site add -D <package>` for site tools. Keep the [workspace catalog](pnpm-workspace.yaml) and [pnpm lockfile](pnpm-lock.yaml) in sync.
 
+## Commit messages
+
+Write commit messages in English and follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
+
 ## Pull requests
 
 Describe what students or course authors will notice. For visual changes, include a screenshot of the affected page or plot.
