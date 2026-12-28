@@ -68,6 +68,8 @@ pnpm run test:course
 pnpm run build
 ```
 
+Reuse existing pnpm and uv commands before adding standalone scripts. Write Node.js tools in TypeScript. Extend the Vitest suites for preprocessing and packaging checks. Use Python's `unittest` for notebook execution and scientific behavior.
+
 `verify` runs formatting, lint, type checking, notebook cleanup checks, and the fast tests in order. Run `pnpm run test:watch` for feedback while editing.
 
 `test:course` executes trusted notebooks in fresh kernels using temporary copies under `_build/`. This isolates lesson exports but does not sandbox code. Lesson 3 needs a working LaTeX installation with `type1cm.sty` and `type1ec.sty`. On Ubuntu, CI uses `texlive-latex-extra` and `cm-super-minimal`.
