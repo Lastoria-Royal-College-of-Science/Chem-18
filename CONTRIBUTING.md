@@ -56,7 +56,7 @@ See the [course overview](README.md#how-the-course-is-published) for the two out
 - **Exercises.** Run `pnpm run preprocess:release` and inspect the temporary tree under `_build/`. A `.unfinished` marker excludes its directory from the ZIP only. Keep navigation and regression coverage independent of that marker. Check for blank exercise cells and intact assets.
 - **Release package.** The [release workflow](.github/workflows/release.yml) prepares an artifact on pushes to `main` and on tag pushes. It adds the course README, setup guide, license, Python environment files, and pip requirements. Only tag pushes create a GitHub Release with the ZIP. For packaging changes, check the complete package in a fresh folder. Follow the student instructions in both languages and run each Lesson 0 through the first plot and to completion.
 
-The [CI workflow](.github/workflows/ci-cd.yml) tests and builds on pushes and pull requests. The site build packages `site/_build/html/` as Cloudflare Build Output. Only a push to `main` publishes that output from the same runner. After publication, check the affected pages, links, figures, and equations on the public site.
+The [CI workflow](.github/workflows/ci-cd.yml) tests and builds on pushes and pull requests. Only a push to `main` publishes the resulting `site/_build/html/` from the same runner. After publication, check the affected pages, links, figures, and equations on the public site.
 
 ## Checks before submitting
 
