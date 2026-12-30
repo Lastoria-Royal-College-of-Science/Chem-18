@@ -5,7 +5,7 @@ project:
   title: Chem 18
   description: Introductory Data Science for Modern Chemists
   keywords: ['Chemistry', 'Data Visualization', 'Data Analysis', 'Chemoinformatics']
-  authors: ['Yuki Oyama', 'Prprnya']
+  authors: ['Yuki Oyama', 'Neko Ball']
   github: https://github.com/Lastoria-Royal-College-of-Science/Chem-18
   # To autogenerate a Table of Contents, run "jupyter book init --write-toc"
   toc:
